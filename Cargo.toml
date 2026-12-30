@@ -1,0 +1,26 @@
+[workspace]
+resolver = "2"
+members = ["crates/device-trust", "crates/share-engine", "crates/phosphor-share"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Dennis Walter Godowsky"]
+license = "GPL-3.0-or-later"
+repository = "https://github.com/The-Cate-Tech/phosphor-share"
+rust-version = "1.92"
+
+[workspace.dependencies]
+device-trust = { path = "crates/device-trust", version = "0.1.0" }
+share-engine = { path = "crates/share-engine", version = "0.1.0" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+libc = "0.2"
+ring = "0.17"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

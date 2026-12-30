@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.the_cate_tech.PhosphorShare</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Phosphor Share</name>
+  <summary>Send files between your devices</summary>
+  <developer id="io.github.the_cate_tech">
+    <name>Dennis Godowsky (Cate-Tech)</name>
+  </developer>
+  <description>
+    <p>
+      Get a photo off your phone, or a folder onto your laptop, without an account, a cable
+      or a cloud. Share finds your devices on the same network and sends straight to them,
+      encrypted.
+    </p>
+    <ul>
+      <li>Works with phones and PCs that have the LocalSend app, and with other PCs that have Share</li>
+      <li>Files, whole folders and short messages</li>
+      <li>Other devices see a nickname, not your computer's real name. You can change that, and Share tells you first what it gives away</li>
+      <li>Nothing arrives without your yes, except from devices you choose to trust</li>
+      <li>A trusted device proves who it is with a key, so nobody can use its name</li>
+      <li>Never overwrites a file, and never opens one that arrived</li>
+      <li>Off means off: nobody can see this PC, and Share uses no network</li>
+      <li>Works in the terminal too: phosphor-share send DEVICE FILE</li>
+    </ul>
+    <p>
+      No telemetry. Share speaks LocalSend's open protocol, and isn't made by or connected
+      with the LocalSend project.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.the_cate_tech.PhosphorShare.desktop</launchable>
+  <categories>
+    <category>Network</category>
+    <category>FileTransfer</category>
+  </categories>
+  <keywords>
+    <keyword>phosphor</keyword>
+    <keyword>share</keyword>
+    <keyword>send files</keyword>
+    <keyword>phone</keyword>
+    <keyword>localsend</keyword>
+  </keywords>
+  <provides>
+    <binary>phosphor-share</binary>
+  </provides>
+  <url type="homepage">https://github.com/The-Cate-Tech/phosphor-share</url>
+  <url type="bugtracker">https://github.com/The-Cate-Tech/phosphor-share/issues</url>
+  <url type="vcs-browser">https://github.com/The-Cate-Tech/phosphor-share</url>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Pick files, then a device</caption>
+      <image type="source" width="900" height="740">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-share/main/docs/screenshots/devices.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Nothing arrives without your yes</caption>
+      <image type="source" width="900" height="740">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-share/main/docs/screenshots/ask.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>What was sent and received</caption>
+      <image type="source" width="900" height="740">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-share/main/docs/screenshots/transfers.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#8ff0b5</color>
+    <color type="primary" scheme_preference="dark">#17613c</color>
+  </branding>
+  <releases>
+    <release version="0.1.0" date="2026-12-30">
+      <description>
+        <p>First release: files, folders and messages between PCs with Share and anything with LocalSend, a nickname instead of the computer's name, trusted devices, and a terminal mode.</p>
+      </description>
+    </release>
+  </releases>
+</component>

@@ -1,0 +1,77 @@
+.\" SPDX-License-Identifier: GPL-3.0-or-later
+.TH PHOSPHOR-SHARE 1 "December 2026" "Phosphor Share 0.1.0"
+.SH NAME
+phosphor-share \- send files between your own devices
+.SH SYNOPSIS
+.B phosphor-share
+.RI [ command ]
+.SH DESCRIPTION
+Sends files, folders and messages over the local network, to devices with Phosphor Share or
+LocalSend. Without a command it opens the window. The network isn't used before the first
+notice was agreed to, and only while a command or the window is running.
+.PP
+DEVICE is a name from the list, or an address. The name of a trusted device only ever means
+that device.
+.SH COMMANDS
+.TP
+.BI open " [FILE...]"
+Open the window with these ready to send.
+.TP
+.B devices
+Who's on this network.
+.TP
+.BI send " [\-\-pin PIN] DEVICE FILE..."
+Send files or folders.
+.TP
+.BI text " DEVICE MESSAGE"
+Send a message. \- reads it from a pipe.
+.TP
+.B receive
+Wait for files. Asks before taking any; without a terminal, only devices trusted to send without asking get through.
+.TP
+.B words
+This PC's six words, to compare.
+.TP
+.BI trust " DEVICE" "\fR, " forget " NAME" "\fR, " trusted
+Remember a device by its key, stop that, or list them.
+.TP
+.BR name " [new | set NAME | real]"
+What other devices see. real uses the computer's own name, after saying what that shows.
+.TP
+.BR history " [clear]"
+What was sent and received.
+.TP
+.BR firewall " [open | always | close]"
+Let other devices reach this PC (port 53317), until the next restart or for good.
+.TP
+.BR link " [on | off]"
+Let Phosphor Local AI ask for something to be sent.
+.TP
+.BI call " TOOL [JSON]"
+Used by Phosphor Local AI. The tools are listed by \-\-tool-schema.
+.TP
+.B \-\-selftest
+Check that this copy works here. Nothing leaves the PC.
+.SH EXIT STATUS
+0 fine, 1 it didn't work, 2 not understood.
+.SH FILES
+.TP
+.I ~/.config/phosphor-share/settings.json
+Settings and the nickname.
+.TP
+.I ~/.local/share/phosphor-share/identity/
+This PC's key. Never copy it to another PC. Deleting it makes this PC a new device.
+.TP
+.I ~/.local/share/phosphor-share/trusted.json
+Trusted devices.
+.TP
+.I ~/.local/share/phosphor-share/history.jsonl
+What was sent and received.
+.TP
+.I ~/Downloads/Share
+Received files.
+.SH SEE ALSO
+.BR firewall-cmd (1),
+.BR scp (1)
+.SH AUTHOR
+Dennis Walter Godowsky (Cate-Tech). GPL-3.0-or-later.

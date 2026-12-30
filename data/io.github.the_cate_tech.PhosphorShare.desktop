@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Phosphor Share
+GenericName=File Sharing
+Comment=Send files between your own devices, without an account or a cloud
+Exec=phosphor-share open %F
+Icon=io.github.the_cate_tech.PhosphorShare
+Terminal=false
+Categories=Network;FileTransfer;
+Keywords=share;send;receive;transfer;files;phone;android;localsend;nearby;wifi;lan;
+StartupNotify=true
+StartupWMClass=io.github.the_cate_tech.PhosphorShare

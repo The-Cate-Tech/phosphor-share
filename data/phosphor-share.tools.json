@@ -1,0 +1,12 @@
+{
+  "format": 1,
+  "app": "Phosphor Share",
+  "id": "io.github.the_cate_tech.PhosphorShare",
+  "prefix": "share",
+  "about": "Sends files or a message to the user's own trusted devices, after the user agrees",
+  "schema": ["/usr/bin/phosphor-share", "--tool-schema"],
+  "call": ["/usr/bin/phosphor-share", "call"],
+  "asks_user": ["send"],
+  "switch_on": "phosphor-share link on",
+  "guide": "/usr/share/phosphor/guides/phosphor-share.md"
+}

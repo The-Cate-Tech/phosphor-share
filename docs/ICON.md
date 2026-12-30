@@ -1,5 +1,5 @@
 # Phosphor Share: Icon
 
-a black paper plane with white fold lines, "Share" in green on the wing.
+A black paper plane flying up to the right, light edges, white fold lines, two short lines behind it, and "Share" in phosphor green across the near wing. At 16, 24 and 32 px the word is dropped and the middle fold is green.
 
-Rules (suite design guide): one real object drawn black and modern with white accent lines, the word in phosphor green, Inter Bold, centred. Readable at 48 px; at 16 and 24 px the word may be dropped. Built by `tools/make-icon.py` into SVG plus every PNG size, installed into hicolor and baked into the AppImage.
+Drawn by `scripts/make-icon.py`, which writes the SVG and every PNG size. Suite rules: one object, black and modern, one word, Inter ExtraBold, readable at 48 px. A paper plane is a common sign for sending; this one is drawn for this project and isn't based on any product's logo.

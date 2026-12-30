@@ -1,0 +1,23 @@
+[package]
+name = "share-engine"
+description = "Finds devices on the local network and moves files between them, compatible with LocalSend"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+device-trust.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc.workspace = true
+ring.workspace = true
+rustls.workspace = true
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "sync", "time", "fs", "macros"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+hyper = { version = "1", features = ["http1", "client", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+socket2 = "0.6"

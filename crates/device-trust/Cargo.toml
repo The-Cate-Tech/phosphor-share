@@ -1,0 +1,16 @@
+[package]
+name = "device-trust"
+description = "Who a device is, words to compare, and the list of devices you trust"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+ring.workspace = true
+rustls.workspace = true
+rcgen = { version = "0.14", default-features = false, features = ["ring"] }

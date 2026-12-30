@@ -1,70 +1,67 @@
 # Phosphor Share
 
-Send files between your own devices: PC to phone, PC to PC, across the room or across the country over Tailscale.
+<img src="data/icons/hicolor/128x128/apps/io.github.the_cate_tech.PhosphorShare.png" align="right" alt="">
 
-> **Status: planning.** No code yet. This repo holds the goals, decisions and plans so the idea is fully written down before development starts. Part of the [Phosphor suite](https://github.com/The-Cate-Tech/phosphor-suite) by Cate-Tech.
+**Get a photo off your phone, or a folder onto your laptop.** No account, no cable, no cloud. Share finds your devices on the same network and sends straight to them, encrypted. Works with other PCs that have Share, and with phones and PCs that have [LocalSend](https://localsend.org).
 
-## End goal
+For Rocky and RHEL 10. Part of the [Phosphor suite](https://github.com/The-Cate-Tech/phosphor-suite) by Dennis Godowsky, a.k.a. Cate-Tech.
 
-Send a file from any of your devices to any other, across the room or across the country, with no account, no cloud and no app needed on phones that already run LocalSend.
+![Pick files, then a device](docs/screenshots/devices.png)
 
-## What it will do
+## Install
 
-- Works beyond the LAN: Tailscale peers appear beside LAN devices, so you can send to the laptop in a hotel the same way as across the room.
-- Talks to phones without a new app: implement the publicly documented LocalSend protocol, so GrapheneOS phones running LocalSend just work. Also add a Share endpoint in Phosphor Link.
-- Verify by words: each device shows a short word phrase from its certificate fingerprint ("green-candle-river"). Compare it once and trust it from then on. No accounts, no servers.
-- Receive rules: files from trusted devices land in Downloads/Share. Others ask first. Nothing executes, ever.
+Add the Phosphor repository once. After that, Share installs and updates like everything else:
 
-## First release (v0.1)
+```bash
+sudo dnf install https://the-cate-tech.github.io/phosphor-packages/phosphor-repo.rpm
+sudo dnf install phosphor-share
+```
 
-- LAN discovery (LocalSend-compatible), send and receive files and folders with progress, TLS with pinned fingerprints, a trusted-device list.
-- Text and clipboard sending.
+On a server without a desktop, leave the window's libraries out:
 
-See [ROADMAP.md](ROADMAP.md) for what comes after.
+```bash
+sudo dnf install --setopt=install_weak_deps=False phosphor-share
+```
 
-## How it fits the suite
+On the phone, install LocalSend and open it.
 
-Group: **Everyday utilities**.
+## What it does
 
-- Phosphor Link (phone endpoint)
-- Shot (send to phone)
-- Tailscale (peers)
+**A nickname, not your computer's name.** Other devices see something like "Quiet Lantern". You can show the real name, and Share tells you first what that gives away.
 
-Every Phosphor app follows the same rules: zero telemetry, works fully without AI, a local model may only propose and a person approves, GPL-3.0-or-later, RHEL/Rocky 10+ first.
+**Nothing arrives without your yes.** Except from devices you choose to trust. Those prove who they are with a key, so another device can't use their name. If one tries, you get a red warning.
 
-## Where things will live
+![Another device wants to send files](docs/screenshots/ask.png)
 
-| What | Where |
-|---|---|
-| Settings | `~/.config/phosphor-share/` |
-| App data and the change journal | `~/.local/share/phosphor-share/journal.jsonl` |
-| Cache (safe to delete) | `~/.cache/phosphor-share/` |
-| Phosphor bus socket (off by default) | `$XDG_RUNTIME_DIR/phosphor-share.sock` (mode 0600) |
-| Received files | `~/Downloads/Share/` |
-| Trusted devices | `~/.config/phosphor-share/trusted.toml` |
-| Device certificate | `~/.local/share/phosphor-share/identity/` |
+**Off means off.** Nobody can see this PC, and Share uses no network. It's also off when the window is closed, and before you've agreed to the first notice.
 
-## Identity
+**A local AI can ask, and you decide.** If you allow it, [Phosphor Local AI](https://github.com/The-Cate-Tech/phosphor) can ask to send a file to a device you trust. Models make mistakes, so Share shows a warning, the device and every file, each time, and nothing goes until you press Send. (Local AI's side comes with its next update.)
 
-- Command: `phosphor-share`
-- App ID: `io.github.the_cate_tech.PhosphorShare`
-- Repo: `The-Cate-Tech/phosphor-share`
+## What it doesn't do
 
-## Docs
+- Send over the internet. Both devices must be on the same network, or have Tailscale; then type the Tailscale address.
+- Open or run anything that arrives, or overwrite a file.
+- Run in the background.
+- Hide that you're there. Read [PRIVACY.md](PRIVACY.md) for what a nickname doesn't cover.
 
-| File | What's in it |
-|---|---|
-| [ROADMAP.md](ROADMAP.md) | v0.1 scope, what comes later, milestones |
-| [DECISIONS.md](DECISIONS.md) | Every decision so far, numbered, with the reason |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Stack, parts, paths, how Phosphor connects |
-| [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md) | What must be decided before code |
-| [LICENSING.md](LICENSING.md) | Licence, every dependency and how it's used |
-| [PRIVACY.md](PRIVACY.md) | Exactly what touches the network, and what never does |
-| [TESTING.md](TESTING.md) | The manual and CI test plan |
-| [docs/HANDOFF.md](docs/HANDOFF.md) | The original planning brief, kept as written |
-| [docs/ICON.md](docs/ICON.md) | Icon spec |
-| [CHANGELOG.md](CHANGELOG.md), [TRADEMARKS.md](TRADEMARKS.md) | History, name and icon rules |
+## In the terminal
 
-## Licence
+```bash
+phosphor-share devices
+phosphor-share send "Pocket Fold" photo.jpg
+phosphor-share receive
+```
 
-GPL-3.0-or-later. Copyright (C) 2026 Dennis Walter Godowsky. See [LICENSE](LICENSE) and [LICENSING.md](LICENSING.md).
+`phosphor-share --help` lists the rest.
+
+## AI assistance
+
+The code, documents and icon of 0.1.0 were written with Claude Opus 5.6 (Anthropic), to Dennis Godowsky's design and decisions. The tests in [TESTING.md](TESTING.md) were run by Claude in containers. The app itself contains no AI.
+
+## More
+
+[DECISIONS.md](DECISIONS.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [ROADMAP.md](ROADMAP.md) · [PRIVACY.md](PRIVACY.md) · [SECURITY.md](SECURITY.md) · [TESTING.md](TESTING.md) · [LICENSING.md](LICENSING.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [CHANGELOG.md](CHANGELOG.md) · [TRADEMARKS.md](TRADEMARKS.md) · [How it works, as questions](docs/guide.md) · [For other apps](docs/INTEGRATION.md)
+
+Share speaks LocalSend's open protocol. It isn't made by or connected with the LocalSend project.
+
+GPL-3.0-or-later. Copyright (C) 2026 Dennis Walter Godowsky.

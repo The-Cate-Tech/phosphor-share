@@ -1,44 +1,37 @@
 # Phosphor Share: Architecture
 
-Planned design. Nothing here is built yet; update this file as code lands.
-
-## Stack
-
-Rust + GTK4/libadwaita.
-
 ## Parts
 
-- **Window** (`phosphor-share`): GTK4/libadwaita in the Phosphor Modern look.
-- **CLI** (`phosphor-share <command>`): plain text on the same engine. `--selftest`, `--tool-schema`, `--version` always exist.
-- **Engine**: the deterministic core. Everything the app knows comes from here, never from a model.
-- **Bus** (off by default): JSON lines over `$XDG_RUNTIME_DIR/phosphor-share.sock`. `phosphor-share --tool-schema` prints OpenAI-style function definitions so Phosphor or any local model runner can find the tools.
+| Part | What it is |
+|---|---|
+| `crates/device-trust` | Who a device is: key and certificate, six words, the trusted list, TLS where both sides prove their key. Knows nothing about files (D22) |
+| `crates/share-engine` | LocalSend protocol 2.2, finding devices, sending, receiving, safe file names, history, firewall. Tells what happens through events and decides nothing for a stranger |
+| `crates/phosphor-share`, `phosphor-share` | The terminal program. No GTK |
+| `crates/phosphor-share`, `phosphor-share-window` | The window: GTK 4 and libadwaita. In `/usr/libexec` |
 
-## Where things will live
+`notices.rs` holds every warning once, for the window and the terminal.
+
+## A transfer
+
+1. Each side announces itself by multicast (UDP, 224.0.0.167, port 53317) and answers others over TLS. The key from the handshake is the device, whatever its message says.
+2. The sender opens TLS to the chosen key and sends the list of files. Any other key ends the handshake.
+3. The receiver checks key, sizes and free space, then asks its person, unless the key is trusted.
+4. Each file gets a one-time token, and is taken only from the same address and key. It's written to a hidden `.share-*.part` file and renamed when it's complete.
+5. Both write a line in their history.
+
+## Where things live
 
 | What | Where |
 |---|---|
-| Settings | `~/.config/phosphor-share/` |
-| App data and the change journal | `~/.local/share/phosphor-share/journal.jsonl` |
-| Cache (safe to delete) | `~/.cache/phosphor-share/` |
-| Phosphor bus socket (off by default) | `$XDG_RUNTIME_DIR/phosphor-share.sock` (mode 0600) |
+| Settings | `~/.config/phosphor-share/settings.json` |
+| This PC's key | `~/.local/share/phosphor-share/identity/` |
+| Trusted devices | `~/.local/share/phosphor-share/trusted.json` |
+| History, at most about 600 entries | `~/.local/share/phosphor-share/history.jsonl` |
 | Received files | `~/Downloads/Share/` |
-| Trusted devices | `~/.config/phosphor-share/trusted.toml` |
-| Device certificate | `~/.local/share/phosphor-share/identity/` |
-
-## Phosphor and local models
-
-- Very little model use, which is fine. Phosphor can say "send this to my phone" through the bus.
-- Bus tools: `devices`, `send`, `transfers`. Receiving is never controlled by Phosphor.
-- Fence: Phosphor may send only files inside the user's XDG folders, and only to trusted devices.
-
-Planned bus tools: `devices`, `send`, `transfers`.
-
-**Fence:** Phosphor may send only files inside the user's XDG folders, and only to trusted devices.
-
-The model transport is a loopback llama-server or a running Phosphor, both off by default. Models are user-loaded GGUFs and never bundled.
+| AI link, only while it's allowed and the window is open | `$XDG_RUNTIME_DIR/phosphor-share.sock` (mode 0600) |
 
 ## Suite connections
 
-- Phosphor Link (phone endpoint)
-- Shot (send to phone)
-- Tailscale (peers)
+- **Local AI:** `docs/INTEGRATION.md`. Tools `devices`, `send`, `transfers`.
+- **Other apps:** `phosphor-share open FILE...`
+- **Phosphor Help (planned):** `device-trust` for pairing.
