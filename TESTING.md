@@ -89,3 +89,11 @@ Closed, opened until a restart, closed, opened for good, reloaded, closed: Share
 9. Drag a folder from Files onto the window.
 10. Switch Share off. After a while the phone no longer finds it.
 11. Two PCs with Share: compare the words on both screens, then trust each other.
+
+## The update check after the change of 2026-12-30 (not released)
+
+By Claude, in a cloud container. Dennis has not tested it.
+
+- Tested: its unit tests for reading PackageKit's and dnf's answers pass.
+- Tested with Phosphor Mic, not with Phosphor Share: the two commands themselves, on Rocky 10.3 as an ordinary account with a signed test repository offering a newer version. `pkcon -p get-updates` reported it; `dnf -q --assumeno check-update` exited with 0 and reported nothing.
+- Not tested: the button clicked in Phosphor Share's window; opening Discover on KDE; Fedora. No RPM was built from this change.
