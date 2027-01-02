@@ -75,6 +75,11 @@
     <color type="primary" scheme_preference="dark">#17613c</color>
   </branding>
   <releases>
+    <release version="0.1.1" date="2027-01-01">
+      <description>
+        <p>Check for updates gives a real answer: it no longer says "the newest" when nobody could look.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-30">
       <description>
         <p>First release: files, folders and messages between PCs with Share and anything with LocalSend, a nickname instead of the computer's name, trusted devices, and a terminal mode.</p>

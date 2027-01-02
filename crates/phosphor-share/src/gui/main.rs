@@ -6,6 +6,7 @@ mod asks;
 mod demo;
 mod dialogs;
 mod theme;
+mod update_check;
 mod window;
 
 use adw::prelude::*;
